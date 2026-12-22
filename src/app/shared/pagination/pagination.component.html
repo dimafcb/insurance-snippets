@@ -1,0 +1,52 @@
+<nav class="pagination" aria-label="Paginacja">
+  <div class="summary">
+    <span class="summary-text">
+      Pokazano: <strong>{{ shownCount }}</strong> z {{ total }} {{ itemsLabel }}
+    </span>
+
+    <mat-form-field class="page-size mat-form-field-small" appearance="outline" subscriptSizing="dynamic">
+      <mat-select
+        [value]="pageSize"
+        (selectionChange)="changePageSize($event.value)"
+        aria-label="Liczba elementów na stronie"
+      >
+        @for (option of pageSizeOptions; track option) {
+          <mat-option [value]="option">{{ option }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="pages">
+    <button
+      type="button"
+      class="nav-button"
+      [disabled]="!hasPrevious"
+      (click)="goTo(currentPage - 1)"
+    >
+      <span class="chevron chevron-left" aria-hidden="true"></span>
+      Poprzednia
+    </button>
+
+    @for (item of items; track $index) {
+      @if (item != null) {
+        <button
+          type="button"
+          class="page-button"
+          [class.active]="item === currentPage"
+          [attr.aria-current]="item === currentPage ? 'page' : null"
+          (click)="goTo(item)"
+        >
+          {{ item + 1 }}
+        </button>
+      } @else {
+        <span class="ellipsis" aria-hidden="true">…</span>
+      }
+    }
+
+    <button type="button" class="nav-button" [disabled]="!hasNext" (click)="goTo(currentPage + 1)">
+      Następna
+      <span class="chevron chevron-right" aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>

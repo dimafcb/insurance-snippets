@@ -1,0 +1,101 @@
+$text-color: #3a3f4b;
+$accent-color: #1f4e79;
+$active-background: #e8ebf0;
+$hover-border: #d5dae1;
+
+:host {
+  display: block;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: $text-color;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.summary-text {
+  font-size: 0.875rem;
+}
+
+.page-size {
+  width: 8rem;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-button,
+.page-button {
+  font: inherit;
+  color: $accent-color;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.page-button {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  font-size: 0.875rem;
+  color: $text-color;
+
+  &:hover:not(.active),
+  &:focus-visible {
+    border-color: $hover-border;
+    outline: none;
+  }
+
+  &.active {
+    background: $active-background;
+    cursor: default;
+  }
+}
+
+.ellipsis {
+  min-width: 2.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+}
+
+.chevron-left {
+  transform: rotate(-45deg);
+}
+
+.chevron-right {
+  transform: rotate(135deg);
+}
